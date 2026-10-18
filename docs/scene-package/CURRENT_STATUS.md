@@ -1,16 +1,28 @@
 # Scene Package Current Status
 
-Date: 2026-10-17
+Date: 2026-10-18
 
 Status: Public sanitized project checkpoint.
 
+## At a glance
+
+| Category | State |
+|---|---|
+| **Approved authority** | Revision 2, Freeze Errata, Modern Prior-Art decision, and (new) the **G9 process-isolated DMX worker decision**, with its implementing E6 hosting specification |
+| **Completed evidence** | Steps A–D (one scene); Step 5A reconciliation; Step 5B 13-session parser qualification (overall PARTIAL); large-DMX qualification L1–L3 PASS |
+| **Pending design decisions** | First-slice E1/E2/E4/E5 profile, including the E2 texture-override and `DmeGameTempEnt.model` dispositions; usefulness/acceptance criteria |
+| **Pending operational actions** | Canonical working-checkout reconciliation; explicit Stage 1 coding assignment |
+| **Unimplemented** | All Scene Package production code. No Stage 1 work has started. |
+
 ## Canonical authority
 
-The governing design authority is unchanged and is identified by `docs/governance/AUTHORITY_POINTER.md`:
+The governing design authority is identified by `docs/governance/AUTHORITY_POINTER.md`:
 
 - `SCENE_PACKAGE_INTEGRATION_BLUEPRINT_REVISION_2.md` (frozen base Blueprint)
 - `REVISION_2_FREEZE_ERRATA_AND_AUTHORITY_RECORD.md` (bounded authoritative errata)
 - `decisions/MODERN_PRIOR_ART_ARCHITECTURE_DECISION.md` (later bounded decision; governs evidence order and scope only)
+- `decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` (later bounded decision, adopted 2026-10-18). It covers DMX worker hosting only, and expressly supersedes the Revision 2 clauses listed in its §2 for the worker only.
+  - Implementing specification: `E6_DMX_WORKER_HOSTING_CONTRACT.md`.
 
 The frozen historical baseline also includes the accepted Stage 0A evidence harvest and ledger (`stage0/`) and the frozen E1 experiment design. The repository checkpoint before the modern-prior-art pivot was commit `430a55b4b443c4554689839c87ad5ac3e5ab8ab3` ("Freeze E1 portability experiment design"). The Modern Prior-Art decision supersedes only the evidence-order and scope interpretations it explicitly identifies; it does not rewrite the frozen historical documents.
 
@@ -36,9 +48,9 @@ The Modern Prior-Art decision sets this evidence route:
 6. make component/adoption decisions;
 7. begin bounded Scene Package product integration under the retained Revision 2 boundaries.
 
-Steps 1–4 are satisfied at the scoped one-scene level described below. Step 5 has completed its reconciliation phase (Step 5A).
+Steps 1–4 are satisfied at the scoped one-scene level described below. Step 5 completed its reconciliation phase (Step 5A) and its corpus/parser phase (Step 5B, with the large-DMX qualification). Step 6 has begun with the G9 hosting decision. The first-slice component and profile decisions remain pending.
 
-All findings below concern **one** genuine saved SFM session (binary-5 / sfm_session-20) containing one custom model/material fixture, on **one** SFM installation.
+The Step A–D and Step 5A findings below concern **one** genuine saved SFM session (binary-5 / sfm_session-20) containing one custom model/material fixture, on **one** SFM installation. Step 5B and the large-DMX qualification are offline parser measurements across more sessions, with no SFM runtime involved.
 
 ## Completed evidence
 
@@ -146,7 +158,7 @@ Step 5A reconciled the open Step A–D issues using existing evidence only, with
 | E2 corpus profile | Only one real session has been examined. | Blocking; the next evidence task (proposed Step 5B). |
 | E6 parser adoption | KeyValues2 1.0.0 is qualified on one file only. | Blocking: folded into Step 5B. |
 
-These dispositions bound the first slice. They do not waive any governing E1, E4 or E5 requirement. E2/E6 are the next evidence task; E1 viability, narrow E4 qualification and the applicable E5 stage requirements remain outstanding.
+These dispositions bound the first slice. They do not waive any governing E1, E4 or E5 requirement. At the time, E2/E6 were the next evidence task; they have since been carried out (Step 5B, below). E1 viability, narrow E4 qualification and the applicable E5 stage requirements remain outstanding.
 
 No contradiction of a governing invariant was found. No design review is required.
 
@@ -163,16 +175,103 @@ These are scoped Designer dispositions. They do not replace or amend the governi
    - Under the current product definition, editability must be qualified before public release.
    - The historical R1 HOLD is preserved. No product text may claim that packaged scenes are editable until editability is qualified.
 
+## Step 5B — E2 corpus and E6 parser qualification (completed; overall PARTIAL)
+
+This was offline, with no SFM runtime.
+
+**Corpus.** 13 Owner-approved saved sessions, all binary-5 / sfm_session-20:
+- **A0:** one anchor;
+- **D1–D8:** eight discovery sessions;
+- **H1–H4:** four held-out sessions;
+- **provenance:** Valve samples, third-party sessions and Owner-authored sessions.
+
+Session files and their contents are not published. Sessions are identified by corpus ID only.
+
+**Results:**
+
+| Area | Result |
+|---|---|
+| Decoding (E2) | Pinned KeyValues2 1.0.0 decoded all 13 sessions with zero errors and unchanged input bytes. Structure was inventoried with every attribute force-accessed. **PASS at corpus scope.** |
+| Slot classification | Rules were frozen from discovery and applied unchanged to held-out. In-slice slots: `DmeGameModel.modelName`, `DmeMaterial.mtlName`. The map name is a prerequisite slot. Light, overlay, sprite and decal texture slots are deferred. Sound, particle and temp-entity effect slots are E3-gated. Authoring and output paths are provenance. |
+| **Held-out completeness (E2)** | **HOLD.** Held-out H1 revealed an **in-slice** texture path in `DmeMaterial.$envmapmask` (`$envmap` held the engine token `env_cubemap`), and an out-of-slice `DmeGameTempEnt.model` slot. Slot completeness is therefore not established at this scope. The frozen `DmeMaterial|$*` pattern rule had concealed the material case. |
+| Absolute paths | Absolute paths occur only in authoring/output slots, never in load slots. They carry sender-identifying folder names, so a **source-DMX privacy warning is required**. Leading-slash material names remain an unresolved E1 case. |
+| Packages (E6) | The supplied packages are byte-identical to nuget.org. Licensing is MIT by expression only, with no notice files, so notice text must come from the pinned source. The generator DLL ships as both analyzer and runtime library; recommendation: exclude all its assets. |
+| Build (E6) | A disposable Core/Scene/App graph built with 0 warnings under warnings-as-errors and published self-contained. This is evidence, not certification of the real solution (Errata C2). |
+| Malformed input (E6) | 52 cases, all contained. 38 rejected (2 only at deferred access). 14 accepted silently, including an unvalidated format version and damaged class names. The host must validate the header itself and fail on damaged names. |
+| Resources and cancellation (E6) | Peak memory is about 2 KB per element (about 24× file size on the largest corpus session). The library has no limits and **no cancellation API**: `Load` cannot be interrupted in process. Killing an isolated process bounded a run, which led to the G9 decision. |
+
+**Overall: PARTIAL.** Decoding and E6 qualification are complete with findings. E2 held-out completeness remains a HOLD pending first-slice dispositions. VMT-file census, text `keyvalues2`, other session versions and historical builds were not covered.
+
+## Large-DMX qualification (completed; PASS)
+
+**Owner decision:** Scene Package targets real production sessions of about 215 MB and above.
+
+**Method:**
+- three private Owner production sessions, L1–L3;
+- each staged read-only and run once with the frozen Step 5B probe;
+- each run inside a Windows Job Object with a **12 GiB / 70-second qualification envelope**, timed from before any file access.
+
+| Session | Size | Total time | Peak committed memory | Elements | Result |
+|---|---|---|---|---|---|
+| L1 | 93.4 MB | 14.43 s | 1.687 GiB | 859,399 | PASS |
+| L2 | 131.3 MB | 21.80 s | 2.564 GiB | 1,354,006 | PASS |
+| L3 | 215.4 MB | 39.18 s | 4.746 GiB | 2,450,987 | PASS |
+
+**Containment checks.** The OS job memory limit and deadline termination were demonstrated before the runs. Original files were verified unchanged afterwards.
+
+**Not established:**
+- the production worker;
+- inputs between about 205 and 256 MiB;
+- other machines;
+- repeat variance.
+
+## E6 hosting contract and G9 adoption
+
+- **Production limits (Owner-approved):**
+  - input ≤ **256 MiB**;
+  - worker committed memory **10 GiB**;
+  - complete analysis deadline **65 seconds** from analysis start;
+  - no fixed minimum RAM;
+  - binary-5 / sfm_session-20 only;
+  - one invisible, disposable worker.
+  - These sit inside the measured qualification envelope (L3: 2.11× memory and 1.66× time headroom).
+- **E6 Hosting Contract r3: approved by the Owner** after Designer review, with two final Owner corrections:
+  - one memory-exhaustion message for both memory outcomes;
+  - an approval-reference correction.
+  - The private r3 is retained by identity. Its public, sanitized, implementation-authoritative form is `E6_DMX_WORKER_HOSTING_CONTRACT.md`.
+- **Reviews completed:**
+  - Astra: READY WITH CONDITIONS;
+  - independent Claude Opus: READY WITH CONDITIONS;
+  - Designer reconciliation: four findings accepted (scene context, host memory through handoff, single protected source handle, additional Blueprint clauses); one rejected (production decoding in Stage 1, which conflicts with Errata C13).
+- **G9 adopted** through this checkpoint, with the authority pointer amended. Production DMX decoding, traversal and semantic extraction belong to **Stage 3**. Stage 1 builds project and worker boundaries, protocol and hosting scaffolding only (Errata C13).
+
 ## Current direction
 
-- **Next evidence task (proposed, paused for this checkpoint) — Step 5B: E2/E6 corpus and parser qualification.** E1 viability, narrow E4 qualification and the applicable E5 stage requirements remain outstanding alongside it.
-  - **Inputs:** an Owner-supplied small set of ordinary saved sessions, some held out.
-  - **Method:** inventoried offline with the pinned parser, together with package/notice and warnings-as-errors build inspection.
-  - **Excluded:** SFM runtime testing.
-  - **Acceptance:** zero parse errors, unchanged input bytes, a classified resource-slot inventory with absolute candidates listed, and no new in-slice slot in the held-out set.
-- **Possible separate task — Blueprint Stage 4A** (mechanical, Model-parity extraction of shared build mechanics). It lists no evidence-gate dependency, but it is not authorized.
+**Pending design decisions (not yet formally adopted):**
+
+1. **The restricted first-slice E1/E2/E4/E5 profile and its usefulness/acceptance criteria** (Errata C4, §4.1). This includes:
+   - **Texture-typed `DmeMaterial` parameters (E2-3).** The reviews differ:
+     - Astra recommends explicit typed rules for the evidenced texture parameters, distinguishing engine tokens such as `env_cubemap`;
+     - Opus recommends reporting them as unsupported in the first slice.
+   - **`DmeGameTempEnt.model` (E2-4).** Both reviews recommend a deferred or unsupported disposition, never silent omission.
+   - **Held-out sufficiency.** Both reviews recommend **no new corpus round before coding**, keeping the E2 HOLDs and using H1 as a regression fixture.
+   - **E1:** relative-only. **E4:** an existing reviewed content root with collision rejection. **E5:** no automatic stock classification. This continues the Step 5A scope.
+
+**Pending operational actions:**
+
+2. Reconcile the canonical working checkout.
+3. Issue an explicit, bounded Stage 1 coding assignment. **G9 approval is not authorization to code.**
+
+**Other open items:**
+- **Possible separate task — Blueprint Stage 4A** (mechanical, Model-parity extraction of shared build mechanics). It is not authorized.
 - **Not begun:** Scene Package production implementation.
 - **Unchanged:** the existing, released Model Package functionality, which remains the protected baseline.
+- **Still required later:**
+  - E1 viability and narrow E4 qualification for supported scope;
+  - applicable E5 stage requirements;
+  - editability (R1 HOLD) before public release;
+  - map closure at Stage 6;
+  - notices, generator exclusion and the security audit at their stages.
 
 ## Paused / deferred work
 
