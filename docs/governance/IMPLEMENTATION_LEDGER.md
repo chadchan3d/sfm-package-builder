@@ -1,6 +1,6 @@
 # SFM Package Builder — Implementation Ledger
 
-Last updated: `2026-10-18` (public sanitized checkpoint: Step 5B, large-DMX qualification, E6 hosting contract r3 and G9 adoption recorded)
+Last updated: `2026-12-29` (public sanitized checkpoint: Operating Baseline Revision 3, E6 controlled-failure amendment, supported profile, and Stage 1 HOLD recorded)
 
 Maintainer: Claude Code
 
@@ -8,13 +8,14 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
 
 ## Repository / working state
 - Repository: `chadchan3d/sfm-package-builder`, branch `main`.
-- Parent of this checkpoint: `b3cd5d99aba7eb788746b7df8288d639c3f9dfb9` ("Record sanitized Scene Package evidence checkpoint").
-- This revision is a documentation-only checkpoint. Its exact reviewed identity is bound privately under `EV-PUB-CHK-003`. It changes:
+- Parent of this checkpoint: `866007725940c75b981670495612bb0eb619a68f` ("Adopt G9 process-isolated DMX worker decision").
+- This revision is a documentation-only checkpoint. Its exact reviewed identity is bound privately under `EV-PUB-CHK-005`. It changes:
   - this Ledger;
-  - `docs/scene-package/CURRENT_STATUS.md`;
-  - `docs/governance/AUTHORITY_POINTER.md`;
-  - and adds `docs/scene-package/decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` and `docs/scene-package/E6_DMX_WORKER_HOSTING_CONTRACT.md`.
-- The canonical working checkout used for private Ledger maintenance is **not** reconciled with GitHub `main`. Reconciliation is a pending Owner action.
+  - `CLAUDE.md`;
+  - `docs/governance/AUTHORITY_AND_ROLES.md`, `AUTHORITY_POINTER.md` and `OPERATING_BASELINE_MANIFEST.md`;
+  - `docs/scene-package/CURRENT_STATUS.md` and `E6_DMX_WORKER_HOSTING_CONTRACT.md`;
+  - and adds `docs/scene-package/SUPPORTED_PROFILE.md`.
+- The canonical working checkout was reconciled with GitHub `main` on 2026-10-18 (`EV-SP-CANON-RECON-001`). It was clean at the parent commit before this candidate was prepared.
 
 ## Governing authority
 - Accepted repository baseline: `main` @ `8503b0c3dc5e429424acb42f7b706809dd1de75f`.
@@ -23,24 +24,35 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
   - `docs/scene-package/SCENE_PACKAGE_INTEGRATION_BLUEPRINT_REVISION_2.md` blob `3eb85679510c4e5ec333bbceb6eedccc3fc7a21b`, SHA-256 `64DD9981B0C4A8B59D3B11DEB0C708FF7B59B8E933D28517B96214E50976015C` (unchanged)
   - `docs/scene-package/REVISION_2_FREEZE_ERRATA_AND_AUTHORITY_RECORD.md` blob `085499b2c3e88e95d82023732ee8b5859ea095b1`, SHA-256 `4C43CC7DDE185B52C506F0CE6BDC7060113D22BEA582DD2FA93294CDE3BF0099` (unchanged)
   - `docs/scene-package/decisions/MODERN_PRIOR_ART_ARCHITECTURE_DECISION.md` blob `d0e6704e25a64d219dc7363be38ffbc180a7ff8c` (unchanged)
-  - `docs/scene-package/decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` blob `a62d6948fd7a64742a215d602cfdbd408866553f` (**new; adopted by this checkpoint**)
-  - `docs/scene-package/E6_DMX_WORKER_HOSTING_CONTRACT.md` blob `793a1f1beffb073c0f5b16b8f92909d74def099f` (new; implementing specification subordinate to G9)
+  - `docs/scene-package/decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` blob `a62d6948fd7a64742a215d602cfdbd408866553f` (unchanged; adopted 2026-10-18)
+  - `docs/scene-package/E6_DMX_WORKER_HOSTING_CONTRACT.md` blob `8c340b7af8339f256d85931184817f619fa89273`, SHA-256 `B13AC565FD167AB61BEFE5E3FB6E2F4F810ECA64B633FCD4A3B5CA521F99ADA2` (**amended 2026-12-29**; subordinate to G9; blob at original adoption `793a1f1beffb073c0f5b16b8f92909d74def099f`)
+  - `docs/scene-package/SUPPORTED_PROFILE.md` blob `1e49bb59ec97f21a0f50b595110e558e9dace9cd`, SHA-256 `4986EE6CB86FEC93CF9F793BE9A080529293214AB5CFC67869FB8984C8F5A9A6` (**new**; subordinate implementation profile; source `EV-SP-FSP-003`, SHA-256 `D5E4AF5A2E603E99A27F5FA1F7D748C6E749F29E350CD63DB91D31A39EAE382B`)
 - Precedence:
   - Later bounded decisions govern only the clauses they expressly supersede. The Modern Prior-Art decision covers evidence order and scope; G9 covers DMX worker hosting only. Then Freeze Errata, then Revision 2.
-  - The E6 hosting specification is subordinate to G9.
-- Operating contracts: Revision 2. Manifest SHA-256 `65C7B029A181653268A1DF8C9EC1346D9FF1A41450099523C1C072F704A676AD` (unchanged).
-- **Amended defining-contract identity record.** `docs/governance/AUTHORITY_POINTER.md` was amended for G9 adoption.
-  - The operating-baseline manifest still pins its pre-amendment SHA-256, `C199E6E62D503F4F6841879381F3A99459EB925AAA4150F7EE8407993BBC80C7`.
-  - Its amended identity is SHA-256 `285970A695E0F1036641ED4B8546A80BFDB7F705BE631751AA8D1C9374479281`, blob `713968418baa4d4b723f2febfe58e4a1569457ac`.
-  - Adoption followed the pointer's change control: Designer proposal; Astra review; independent Claude Opus review; Owner approval (`EV-SP-G9-TRANSFER-001`).
-  - The manifest file itself is unchanged. A manifest revision, if wanted, is a separate Designer/Owner action.
-- Approved design changes not yet incorporated: none. G9 is incorporated by this checkpoint. The Step 5A Designer dispositions remain scoped dispositions (below).
+  - The E6 hosting specification is subordinate to G9. The supported profile is subordinate to all of these.
+- Operating contracts: **Revision 3**, adopted by the Owner; operative when the Owner-authorized checkpoint containing them is published. Manifest SHA-256 `28628699E1235B242173074DF83C1EA02383375BC41681B67258E3160CE13369`, blob `7b6d8418196031c55bb7008c8dd5e56b3215c3d0`. Until then, Revision 2 (manifest SHA-256 `65C7B029A181653268A1DF8C9EC1346D9FF1A41450099523C1C072F704A676AD`) is the published baseline.
+- **Amended contract identities:**
+  - `CLAUDE.md`: SHA-256 `51C6D3A7D2097EF1D859EC78EB478498C0D246B710C943A528E29BED9B8D450B`, blob `977f202b6152bfb7c12a15240eb5865901b1a256`.
+  - `docs/governance/AUTHORITY_AND_ROLES.md`: SHA-256 `0345366EB2519C47FE835191D6155855E409E71BA056DB8616253D620C660A85`, blob `8132c58cf92348f6c3c611ff44278effc0b6ea4e`.
+  - `docs/governance/AUTHORITY_POINTER.md`: SHA-256 `29DF68ECBF665B39A740F4F488739DC39D578128C845303642787F7198428667`, blob `f304839736e3163efe5489045b212af6c6f4f5b3`. The G9-era identity was SHA-256 `285970A695E0F1036641ED4B8546A80BFDB7F705BE631751AA8D1C9374479281`, blob `713968418baa4d4b723f2febfe58e4a1569457ac`; the identity pinned by the Revision 2 manifest was `C199E6E62D503F4F6841879381F3A99459EB925AAA4150F7EE8407993BBC80C7`.
+  - The other seven contracts are carried forward unchanged.
+- **Adoption record** (`EV-GOV-REV3-001`):
+  - Revision 3: Astra authored; NEON reviewed independently (READY WITH EXACT CORRECTIONS); corrections accepted; Owner adopted.
+  - Revision 2's independent Claude Opus review of this governance change was **not** performed. The Owner granted a one-time exception, limited to Revision 3 and this checkpoint. Its scope is recorded in the Authority Pointer.
+  - E6 controlled-failure amendment: Designer proposal, Astra review, independent Claude Opus review (READY) and Owner approval. No exception was needed.
+- Approved design changes not yet incorporated: none. The Step 5A Designer dispositions remain scoped dispositions (below).
 
 ## Current milestone
-- **Assignment:** G9 adoption and GitHub Designer checkpoint (Owner-authorized: one sanitized documentation-only commit and fast-forward push).
-- **Completion criterion:** these files alone let a fresh Designer distinguish four things: approved authority, completed evidence, pending design decisions and unimplemented work. Privacy, diff and authority checks pass.
-- **Status:** candidate prepared and gated (`EV-PUB-CHK-003`). The publication receipt is recorded privately after push.
-- **Previous milestone:** sanitized documentation checkpoint `b3cd5d99…`. `PASS`; published and verified (`EV-PUB-CHK-001`, `EV-PUB-CHK-002`).
+- **Assignment:** prepare the coordinated Operating Baseline Revision 3 documentation checkpoint (Owner-authorized: local, uncommitted preparation only).
+- **Completion criterion:** an exact, sanitized candidate whose authority, profile, E6 and status records agree, ready for Owner inspection.
+- **Status:** `ACTIVE`. Candidate prepared; gate results are bound privately under `EV-PUB-CHK-005`. Commit and push need separate Owner approval of the exact candidate.
+- **Stage 1 (Scene assembly and isolated worker scaffolding): `HOLD`.** Authorized 2026-10-18 (`EV-SP-STAGE1-AUTH-001`), never started, and suspended by the Owner (`EV-NEON-PREP-002`). No code exists.
+- **Previous milestones:**
+  - Canonical checkout reconciliation: `PASS` (`EV-SP-CANON-RECON-001`).
+  - First-slice profile r3: adopted 2026-10-18 (`EV-SP-FSP-003`).
+  - G9 adoption checkpoint `86600772…`: `PASS`; published and verified (`EV-PUB-CHK-003`, `EV-PUB-CHK-004`).
+  - Documentation checkpoint `b3cd5d99…`: `PASS`; published and verified (`EV-PUB-CHK-001`, `EV-PUB-CHK-002`).
+- **Admission HOLD, resolved:** the first Revision 3 input package contained the wrong Astra record. Preparation stopped before any change. A corrected package was admitted (`EV-GOV-REV3-001`).
 
 ### Scene Package decision and qualification history (verified; scoped)
 - **Step 5B — E2 corpus and E6 parser qualification** (`EV-SP-5B-01`; offline; 13 Owner-approved sessions; overall `PARTIAL`):
@@ -80,7 +92,7 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
   - Astra: **READY WITH CONDITIONS**;
   - independent Claude Opus: **READY WITH CONDITIONS**;
   - Designer reconciliation accepted four findings (scene context, host memory through handoff, single protected source handle, additional clauses) and rejected production decoding in Stage 1 (Errata C13).
-- **G9 decision: adopted by this checkpoint.** It supersedes, for the DMX worker only:
+- **G9 decision: adopted 2026-10-18 (`86600772…`).** It supersedes, for the DMX worker only:
   - §5.3 `Parsing/` row;
   - §5.4 ¶1 and ¶3;
   - Stage 1 *Done*;
@@ -183,7 +195,7 @@ All runtime findings below concern one genuine saved session (binary-5 / sfm_ses
 **Partial / open**
 - Step B map closure: deferred to Stage 6 (see Step 5A).
 - Provider equivalence, general precedence, cross-installation portability and editability: not established.
-- E2 held-out completeness: PARTIAL, pending first-slice dispositions.
+- E2 held-out completeness: PARTIAL. The HOLDs stay on record; the adopted profile sets first-slice dispositions for both findings.
 - Production DMX worker: specified, not implemented or qualified (HC-T1–HC-T13 pending at Stages 1 and 3).
 
 **Deferred / not run**
@@ -196,7 +208,7 @@ All runtime findings below concern one genuine saved session (binary-5 / sfm_ses
   - reconciliation (5A) complete;
   - corpus/parser qualification (5B) complete, overall PARTIAL;
   - large-DMX qualification complete.
-- Step 6 (component/adoption decisions): G9 hosting adopted. The first-slice profile and usefulness/acceptance criteria are pending.
+- Step 6 (component/adoption decisions): G9 hosting and the first-slice profile, with its acceptance criteria, are adopted. The eight-session prospective cohort is not yet reserved.
 - No production code is authorized. Errata C13 bounds Stage 1 to scaffolding; production DMX decoding and extraction belong to Stage 3.
 
 **Contradictions:** none against a governing invariant. No DESIGN REVIEW REQUIRED.
@@ -211,7 +223,8 @@ Scene Package production implementation has not begun. The existing Model Packag
   - Runtime rows were native SFM runs with Owner/operator observation, recorder receipts and an independent assessor.
   - Step 5A was static reading of retained evidence.
   - Step 5B and the large-DMX qualification were offline automated parser measurements on read-only staged copies, with pinned packages, SDK 10.0.400, and the probe and launcher identities recorded privately (`EV-SP-5B-01`, `EV-SP-LQ-01`).
-- Governance evidence: `EV-M1-*`, `EV-M2-NORM-001`, `EV-M2-GATE-001`, `EV-M3-COMMIT-001`, `EV-PUB-CHK-001` to `-003`; Ledger revision identities retained privately.
+- Governance evidence: `EV-M1-*`, `EV-M2-NORM-001`, `EV-M2-GATE-001`, `EV-M3-COMMIT-001`, `EV-PUB-CHK-001` to `-005`, `EV-GOV-REV3-001`, `EV-REC-ID-001`, `EV-NEON-PREP-001`, `EV-NEON-PREP-002`; Ledger revision identities retained privately.
+- This checkpoint: static document, identity and sanitation checks only. No build, test or SFM run.
 
 ## Failures / uncertainties / untested behavior
 - Model Package: MDL golden-oracle and installed-SFM acceptance fixtures are skipped, and `dotnet publish` was not run. WinForms.Tests require build artifacts inside the repository tree (`EV-M1-TEST-001`).
@@ -226,20 +239,19 @@ Scene Package production implementation has not begun. The existing Model Packag
 
 ## Transfer admission
 - Accepted baseline verified: yes.
-- Operating contracts approved/pinned: yes (Revision 2). `AUTHORITY_POINTER.md` amended under its change control; amended identity recorded above.
+- Operating contracts approved/pinned: yes. Admission was under Revision 2; Revision 3 identities are recorded above.
 - Model Package baseline build/test capability verified: yes (`EV-M1-TEST-002`; gaps as above).
 - Outstanding operational ownership/HOLDs: none active. Step D campaign `b30e4987` is closed and restored. Retained private recovery copies remain under Owner authority (`EV-SP-D-FRESH-CLOSEOUT-01`).
 - Transfer admission: `PASS` (M1).
 
 ## Sanitation / publication
 - Private-only material: none in this candidate. It contains no private review texts, private contract file, session names, scene files, paths, receipts or binaries. Private material is referenced by opaque evidence ID only.
-- Candidate identity and gate results: bound privately under `EV-PUB-CHK-003`.
-- Commit/push authorized: exactly one documentation-only commit and fast-forward push for this checkpoint. No further commits or pushes are authorized.
+- Candidate identity and gate results: bound privately under `EV-PUB-CHK-005`.
+- Commit/push authorized: none at preparation. Any commit or push of this candidate needs explicit Owner approval of its exact identity, recorded privately.
 
 ## Next bounded action
 Ordered sequence. None of it authorizes coding.
-1. **Designer proposal and Owner adoption** of the restricted first-slice E1/E2/E4/E5 profile and its usefulness/acceptance criteria (Errata C4, §4.1). This includes the E2-3 texture-override disposition, the E2-4 `DmeGameTempEnt.model` disposition, and held-out sufficiency.
-2. **Owner-authorized reconciliation** of the canonical working checkout.
-3. **An explicit, bounded Stage 1 coding assignment.** Stage 1 covers Scene assembly, worker project, protocol and hosting scaffolding, dependency isolation and real-solution deployment checks, with no production decoder bodies (C13).
+1. **Owner and Designer Coordinator inspection** of this exact candidate, then a separate Owner decision on commit and push. If this revision is read from published `main`, this step is complete.
+2. **An Owner decision on a renewed, explicit and bounded Stage 1 assignment.** Stage 1 covers Scene assembly, worker project, protocol and hosting scaffolding, dependency isolation and real-solution deployment checks, with no production decoder bodies (C13).
 
 Blueprint Stage 4A remains a possible separate task, not authorized.

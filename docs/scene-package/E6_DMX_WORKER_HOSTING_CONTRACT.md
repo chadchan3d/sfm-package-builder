@@ -12,6 +12,13 @@ Status: **Approved implementing specification** for the G9 decision (`decisions/
 - This specification describes **required behavior of software that does not yet exist**. Nothing here is implemented or qualified yet.
 - Freeze Errata C13 applies: Stage 1 builds hosting/protocol scaffolding only. Production decoding and extraction belong to Stage 3 (§10).
 
+**Amendment record:**
+- **2026-12-29 — controlled-failure amendment.** It changes §5.6 (early pipe closure), §7.2 (incomplete output), §8.1 (classification order) and adds §7.6 (controlled failure).
+  - Astra supplied the exact wording. Independent Claude Opus review: READY. The Owner approved it.
+  - G9, the limits in §3 and the approved memory-exhaustion message are unchanged.
+  - The pre-amendment Git blob is `793a1f1beffb073c0f5b16b8f92909d74def099f`.
+  - Private record: `EV-GOV-REV3-001`.
+
 ## 1. Scope and roles
 
 **Worker.** One bundled worker executable, one disposable process per analysis.
@@ -185,6 +192,12 @@ Each of them leads to the same steps:
 
 If cancellation happens before launch, the host simply stops reading the file.
 
+**Early pipe closure.** If no failure cause is recorded, a broken stdin pipe or incomplete stdout stream does not immediately trigger termination. The host first waits for the worker's own exit, for a short bounded interval fixed in the Stage 1 protocol specification and within L8. Necessary stream draining and monitoring continue during this interval.
+
+Cancellation, deadline, job-limit events and independently established failures interrupt the wait and invoke the applicable termination path immediately.
+
+If the worker has not exited when the interval ends, the host records an internal failure, terminates the job and applies §8.1. This interval does not extend L8, L9 or L10.
+
 **Unconfirmed termination** (beyond L10): report it, keep the job handle, and block new analyses until termination is confirmed.
 
 **No reuse:** there is no pool, warm worker or persistent process.
@@ -271,11 +284,14 @@ frame = type u8 | payloadLength u32 LE | payload
 The stream is a protocol failure if it contains any of:
 - an unknown frame type;
 - a length beyond the remaining L11 budget;
-- a missing, duplicate or out-of-order frame;
-- bytes after `END`;
-- EOF before `END`.
+- a duplicate or out-of-order frame, or a missing required frame established independently of premature EOF;
+- bytes after `END`.
 
-A protocol failure means terminate, discard and classify as an internal failure.
+A protocol failure means terminate, discard and classify under §8.1 as an internal failure unless an earlier recorded cause governs.
+
+EOF before a complete `END`, including inside a frame or JSON token, is an **incomplete stream** when the received bytes remain a valid, possibly truncated prefix of the required stream. It is not, by itself, a §7.2 or §7.4 format failure. It is never accepted and is classified under §8.1.
+
+Premature EOF does not excuse independently established protocol corruption or validation failure.
 
 ### 7.3 `RESULT` content and acceptance validation
 
@@ -358,6 +374,16 @@ Dependencies reach the UI or planning **only after** acceptance. Revision 2 plan
 
 No scene-size, element-count, occurrence-count or string-length restriction is introduced to achieve it.
 
+### 7.6 Controlled failure
+
+1. Exit status 0 is reserved for completed successful output. It never establishes acceptance by itself.
+2. Protocol version 1 reserves three distinct non-zero statuses: memory exhaustion, damaged or unreadable DMX, and worker input failure (§5.4 step 2, §7.1). The Stage 1 protocol specification fixes their values. They must not equal 1, 259, any host termination status, or a known documented abnormal-termination status of Windows or the .NET runtime.
+3. The damaged status covers only exceptions from DMX loading or forced attribute access, damaged names, and a missing root. It does not cover memory exhaustion or failures in other worker code.
+4. Memory exhaustion is signaled by a minimal best-effort path that does not depend on diagnostic serialization. If it cannot be signaled, the host does not guess the cause.
+5. The host recognizes a reserved status only after confirmed worker exit, where the received bytes are a valid, possibly truncated prefix of a §7.2 stream with no complete `END`, and the host has not initiated worker termination. The damaged status also requires that the host delivered the complete input and trailer. Otherwise the status is not recognized as a controlled failure.
+6. The host records its termination decision before issuing termination. A resulting exit status cannot establish a controlled worker failure. Reserved statuses reduce accidental collisions; they do not authenticate exit provenance. Independent evidence contradicting a controlled exit precludes its recognition.
+7. A controlled failure may end without `RESULT` or `END`. All its output is discarded.
+
 ## 8. Outcome classification and user experience
 
 ### 8.1 Outcome classes
@@ -378,7 +404,16 @@ Final wording belongs to the Scene UX stage, except for the approved memory mess
 | Termination not confirmed | Internal failure | "Analysis could not be stopped. Close and reopen Package Builder if this persists." |
 | User cancel (any phase) | Cancelled | "Analysis cancelled." Not an error. |
 
-**Classification order.** Job limit events and the worker's exit status take precedence. A failed write to the worker's stdin after the worker has died is **not** classified as *Input changed*. *Input unavailable or changed* applies only to failures on the source side.
+**Classification order.**
+
+1. If termination is not confirmed within L10, the unconfirmed-termination row applies whatever the original cause, and S2 applies. Later confirmation lifts the §5.6 block but does not change the outcome.
+2. Otherwise, the first cause atomically recorded in a single authoritative per-analysis host record decides. Causes are source-side failure, cancellation, deadline, job memory-limit event, and independent protocol or validation failure. Expiry of the §5.6 early-closure interval records an internal failure if no earlier cause exists.
+3. Record the cause before initiating consequential termination or pipe closure. Later pipe errors, truncation, events or exit statuses do not replace it. Worker exit and incomplete streams alone are not recorded causes.
+4. If no cause is recorded, the host classifies after the worker has exited, the pumps have finished and queued job events have been read. In order: an observed job memory-limit event or recognized memory status is memory exhaustion; a recognized damaged status is damaged or unreadable; worker input failure, contradictory evidence, and any other exit without an accepted result are internal failures.
+5. Final classification and acceptance are serialized against cause recording. Any recorded cause or observed job memory-limit event before finalization prevents acceptance, even if a complete result arrived. All §5.5 and §7.3 success requirements remain mandatory.
+6. A broken stdin pipe never establishes a source failure. *Input unavailable or changed* applies only to source-side failures.
+
+Pre-launch and *Installation problem* outcomes are unchanged.
 
 **Every failure:**
 - leaves the user's file unmodified;

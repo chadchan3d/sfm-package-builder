@@ -1,6 +1,6 @@
 # Claude Code Operating Contract — SFM Package Builder
 
-Status: **OPERATING BASELINE REVISION 2**
+Status: **OPERATING BASELINE REVISION 3** (operative when the Owner-authorized checkpoint containing it is published)
 
 The approved operating-contract revision is identified by `docs/governance/OPERATING_BASELINE_MANIFEST.md`.
 The governing Scene Package authority is identified by `docs/governance/AUTHORITY_POINTER.md`.
@@ -39,11 +39,30 @@ Mechanical implementation choices within approved design remain coder responsibi
 
 Authorization to implement product work, run tests, diagnose failures, or maintain the Ledger does **not** authorize changing operating contracts.
 
-For defining contracts identified in the operating-baseline manifest:
-- Designer proposes amendments;
-- Owner approves adoption and any resulting commit;
-- material changes to authority, scope, evidence acceptance, safety, privacy, publication, or role boundaries require Astra review and independent Claude Opus adversarial review before adoption;
-- pure wording/clarity corrections that do not change meaning require Designer and Owner approval but not a new architecture cycle.
+For defining contracts identified in the operating-baseline manifest, and for governing design authority:
+- the Designer Coordinator formally proposes amendments, using Astra's technical design authority;
+- the Owner explicitly approves adoption and any resulting commit.
+
+Material changes affecting architecture, accepted authority identity, precedence, governing documents, scope, evidence acceptance, safety, privacy, publication or role boundaries require:
+1. A formal coordinated proposal.
+2. Astra technical authorship, adjudication or review, as appropriate.
+3. At least one independent adversarial review, normally by NEON.
+4. Designer Coordinator reconciliation of material findings.
+5. Explicit Owner approval.
+
+**Reviewer independence:**
+- The independent adversarial reviewer in step 3 must be distinct from the author, the Blueprint Architect (step 2), the Designer Coordinator (steps 1 and 4), and the coding agent.
+- When NEON cannot independently review a change, another qualified independent reviewer must be selected with Owner approval. If independent review cannot be obtained, adoption remains on HOLD.
+- No contributor may satisfy the independent-review requirement for a change they authored or materially co-authored. Reporting findings or suggesting corrections does not, by itself, constitute material co-authorship.
+- Material replacement wording requires confirmation by a qualified participant other than its author. Material changes to previously reviewed meaning or obligations require independent review of the affected differences.
+- An adverse verdict cannot be bypassed by substituting a more agreeable reviewer. Material disagreements are presented to the Owner. Unresolved governing contradictions remain on HOLD.
+- Additional specialist reviews may be commissioned when justified. No particular supplementary reviewer is mandatory.
+
+Purely nonsemantic corrections require Designer Coordinator and Owner approval, plus Astra confirmation when touching technical Blueprint or design text, without another adversarial review cycle.
+
+Ordinary implementation decisions within approved design remain Claude Code's responsibility.
+
+Design approval does not independently authorize implementation, native execution, commits, publication, release or deployment.
 
 Owner approval of a product/design change does not silently waive these review requirements.
 
