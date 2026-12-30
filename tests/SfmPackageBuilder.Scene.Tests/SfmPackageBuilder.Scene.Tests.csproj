@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SfmPackageBuilder.Scene.Tests</AssemblyName>
+    <RootNamespace>SfmPackageBuilder.Scene.Tests</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SfmPackageBuilder.Scene\SfmPackageBuilder.Scene.csproj" />
+    <!-- Separate processes: built first and located by path, never referenced as assemblies. -->
+    <ProjectReference Include="..\..\src\SfmPackageBuilder.SceneWorker\SfmPackageBuilder.SceneWorker.csproj" ReferenceOutputAssembly="false" OutputItemType="HelperProcess" />
+    <ProjectReference Include="..\SfmPackageBuilder.Scene.FixtureWorker\SfmPackageBuilder.Scene.FixtureWorker.csproj" ReferenceOutputAssembly="false" OutputItemType="HelperProcess" />
+    <ProjectReference Include="..\SfmPackageBuilder.Scene.HostProbe\SfmPackageBuilder.Scene.HostProbe.csproj" ReferenceOutputAssembly="false" OutputItemType="HelperProcess" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.10.2" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.10.2" />
+  </ItemGroup>
+  <Target Name="RecordHelperProcesses" BeforeTargets="GetAssemblyAttributes" DependsOnTargets="ResolveProjectReferences">
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>%(HelperProcess.Filename)</_Parameter1>
+        <_Parameter2>%(HelperProcess.RootDir)%(HelperProcess.Directory)%(HelperProcess.Filename).exe</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+</Project>

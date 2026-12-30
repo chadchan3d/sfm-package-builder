@@ -18,6 +18,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\SfmPackageBuilder.Core\SfmPackageBuilder.Core.csproj" />
+    <ProjectReference Include="..\SfmPackageBuilder.Scene\SfmPackageBuilder.Scene.csproj" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Assets\app-icon.ico" LogicalName="SfmPackageBuilder.WinForms.Assets.app-icon.ico" />
@@ -26,4 +27,21 @@
     <EmbeddedResource Include="Assets\packagebuilderjusttitle.png" LogicalName="SfmPackageBuilder.WinForms.Assets.packagebuilderjusttitle.png" />
     <EmbeddedResource Include="Assets\successbox.jpg" LogicalName="SfmPackageBuilder.WinForms.Assets.successbox.jpg" />
   </ItemGroup>
+  <!--
+    The Scene worker ships beside the application but is never referenced by it, so the DMX parser stays out of this process (G9 §2).
+    The base runtime has stand-in versions of a few desktop assemblies, so runtime files already published for the application are never replaced.
+  -->
+  <Target Name="PublishSceneWorker" AfterTargets="Publish" Condition="'$(RuntimeIdentifier)' != ''">
+    <PropertyGroup>
+      <_SceneWorkerStaging>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)scene-worker/', '$(MSBuildProjectDirectory)'))</_SceneWorkerStaging>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_SceneWorkerStaging)" />
+    <MSBuild Projects="..\SfmPackageBuilder.SceneWorker\SfmPackageBuilder.SceneWorker.csproj" Targets="Publish" Properties="PublishDir=$(_SceneWorkerStaging)" />
+    <ItemGroup>
+      <_SceneWorkerOwn Include="$(_SceneWorkerStaging)SfmPackageBuilder.SceneWorker.*;$(_SceneWorkerStaging)Datamodel.NET.dll" />
+      <_SceneWorkerRuntime Include="$(_SceneWorkerStaging)**\*" Exclude="@(_SceneWorkerOwn)" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_SceneWorkerOwn)" DestinationFolder="$(PublishDir)" />
+    <Copy SourceFiles="@(_SceneWorkerRuntime)" DestinationFiles="@(_SceneWorkerRuntime->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" Condition="!Exists('$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
 </Project>

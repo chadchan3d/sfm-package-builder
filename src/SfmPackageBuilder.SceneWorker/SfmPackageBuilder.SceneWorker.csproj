@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The only project that references the DMX parser (G9 §2). Nothing in the main process references this project. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AssemblyName>SfmPackageBuilder.SceneWorker</AssemblyName>
+    <RootNamespace>SfmPackageBuilder.SceneWorker</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Product>SFM Package Builder</Product>
+    <Version>1.0.4</Version>
+    <AssemblyVersion>1.0.4.0</AssemblyVersion>
+    <FileVersion>1.0.4.0</FileVersion>
+    <InformationalVersion>1.0.4</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="KeyValues2" Version="[1.0.0]" />
+    <PackageReference Include="KeyValues2.ElementFactoryGenerator" Version="[0.2.1]" ExcludeAssets="all" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\SfmPackageBuilder.Scene\Protocol\WorkerProtocol.cs" Link="Protocol\WorkerProtocol.cs" />
+    <Compile Include="..\SfmPackageBuilder.Scene\Analysis\SceneGraphKinds.cs" Link="Protocol\SceneGraphKinds.cs" />
+  </ItemGroup>
+</Project>

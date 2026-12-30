@@ -32,7 +32,9 @@ The test projects use MSTest:
 - `MSTest.TestAdapter` 3.10.2
 - `MSTest.TestFramework` 3.10.2
 
-The application projects do not reference third-party NuGet packages directly.
+The main application projects do not reference third-party NuGet packages.
+
+`src/SfmPackageBuilder.SceneWorker` is a separate, invisible worker process and the only project that uses a third-party library: `KeyValues2` 1.0.0 (MIT), pinned by `packages.lock.json`. Its source generator is excluded. Publishing the application also publishes this worker beside it. In this version the worker is infrastructure only: it does not decode sessions, and no application feature starts it.
 
 ## Verify Source Version
 
@@ -60,6 +62,7 @@ Expected test projects:
 - `SfmPackageBuilder.Core.Tests`
 - `SfmPackageBuilder.IntegrationTests`
 - `SfmPackageBuilder.WinForms.Tests`
+- `SfmPackageBuilder.Scene.Tests` (starts synthetic worker processes; a few tests briefly show a small window or console to prove that the window detector works; the memory cases need about 1 GB free)
 
 Some integration tests may be skipped when external Source Filmmaker fixture paths are not available on the build machine.
 
@@ -75,6 +78,7 @@ From the repository root:
 
 ```powershell
 dotnet restore .\src\SfmPackageBuilder.WinForms\SfmPackageBuilder.WinForms.csproj -r win-x64 -p:NuGetAudit=false --artifacts-path .\work\artifacts-publish-1.0.4
+dotnet restore .\src\SfmPackageBuilder.SceneWorker\SfmPackageBuilder.SceneWorker.csproj -r win-x64 --locked-mode -p:NuGetAudit=false --artifacts-path .\work\artifacts-publish-1.0.4
 
 dotnet publish .\src\SfmPackageBuilder.WinForms\SfmPackageBuilder.WinForms.csproj `
   -c Release `

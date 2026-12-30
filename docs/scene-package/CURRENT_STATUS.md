@@ -1,6 +1,6 @@
 # Scene Package Current Status
 
-Date: 2026-12-29
+Date: 2026-12-30
 
 Status: Public sanitized project checkpoint.
 
@@ -11,8 +11,8 @@ Status: Public sanitized project checkpoint.
 | **Approved authority** | Revision 2, Freeze Errata, Modern Prior-Art decision, and the **G9 process-isolated DMX worker decision**, with its implementing E6 hosting specification (amended 2026-12-29) |
 | **Completed evidence** | Steps A–D (one scene); Step 5A reconciliation; Step 5B 13-session parser qualification (overall PARTIAL); large-DMX qualification L1–L3 PASS |
 | **Adopted first-slice profile** | `SUPPORTED_PROFILE.md`, subordinate to the authority above |
-| **Stage 1** | **HOLD.** Authorized 2026-10-18, never started, and suspended by the Owner. It needs renewed explicit Owner authorization. |
-| **Unimplemented** | All Scene Package production code. No Stage 1 work has started. |
+| **Stage 1** | **Accepted by the Owner 2026-12-30.** Scene assembly, isolated worker, protocol and hosting, qualified with synthetic data only. |
+| **Unimplemented** | Production DMX decoding, content resolution, dependency closure, Scene packaging and any Scene user interface. |
 
 ## Canonical authority
 
@@ -50,7 +50,7 @@ The Modern Prior-Art decision sets this evidence route:
 6. make component/adoption decisions;
 7. begin bounded Scene Package product integration under the retained Revision 2 boundaries.
 
-Steps 1–4 are satisfied at the scoped one-scene level described below. Step 5 completed its reconciliation phase (Step 5A) and its corpus/parser phase (Step 5B, with the large-DMX qualification). Step 6 has the G9 hosting decision and the adopted first-slice profile. Step 7 has not begun.
+Steps 1–4 are satisfied at the scoped one-scene level described below. Step 5 completed its reconciliation phase (Step 5A) and its corpus/parser phase (Step 5B, with the large-DMX qualification). Step 6 has the G9 hosting decision and the adopted first-slice profile. Step 7 has begun with Stage 1 only.
 
 The Step A–D and Step 5A findings below concern **one** genuine saved SFM session (binary-5 / sfm_session-20) containing one custom model/material fixture, on **one** SFM installation. Step 5B and the large-DMX qualification are offline parser measurements across more sessions, with no SFM runtime involved.
 
@@ -246,7 +246,7 @@ Session files and their contents are not published. Sessions are identified by c
   - independent Claude Opus: READY WITH CONDITIONS;
   - Designer reconciliation: four findings accepted (scene context, host memory through handoff, single protected source handle, additional Blueprint clauses); one rejected (production decoding in Stage 1, which conflicts with Errata C13).
 - **Controlled-failure amendment (2026-12-29).** E6 now defines incomplete output, controlled worker failure, early pipe closure and the classification order. Astra supplied the wording, independent Claude Opus review was READY, and the Owner approved it. G9 and all limits are unchanged.
-- **G9 adopted** through the 2026-10-18 checkpoint, with the authority pointer amended. Production DMX decoding, traversal and semantic extraction belong to **Stage 3**. Stage 1 builds project and worker boundaries, protocol and hosting scaffolding only (Errata C13).
+- **G9 adopted** through the 2026-10-18 checkpoint, with the authority pointer amended. Production DMX decoding, traversal and semantic extraction belong to **Stage 3**. Stage 1 built project and worker boundaries, protocol and hosting scaffolding only (Errata C13).
 
 ## Current direction
 
@@ -256,15 +256,20 @@ Session files and their contents are not published. Sessions are identified by c
   - **`DmeGameTempEnt.model` (E2-4):** deferred, unsupported when relevant, never silently omitted.
   - **Corpus:** no new corpus round before coding. The E2 HOLDs stay on record, and H1–H4 are regression fixtures, not blind validation.
 - **Canonical working checkout: reconciled** with GitHub `main` on 2026-10-18.
-- **Operating Baseline Revision 3:** adopted by the Owner; operative when its authorized checkpoint is published. Roles are in `docs/governance/AUTHORITY_AND_ROLES.md`.
+- **Operating Baseline Revision 3:** published and operative since `73b2d975…`. Roles are in `docs/governance/AUTHORITY_AND_ROLES.md`.
 
-**Stage 1: HOLD.** The 2026-10-18 authorization is suspended and no code was written. Neither G9, the profile nor this checkpoint authorizes coding.
+**Stage 1: accepted 2026-12-30.**
+- **What exists:** the application can host one invisible, disposable worker process, exchange data with it under a fixed protocol, check everything it returns, and stop it safely on cancel, timeout, crash or shutdown.
+- **What it does not do:** the worker does not decode sessions, and no application feature starts it. Users see no Scene Package function yet.
+- **Evidence:** 261 Scene tests and 544 Model tests passed, none failed, 2 skipped as before. NEON reviewed it independently, Astra settled two architectural questions without an amendment, and the Owner watched the 256-test observation run and saw nothing unexpected.
+- **Limits:** synthetic data, one machine. Details are in the Ledger.
+- **Protocol:** `STAGE1_WORKER_PROTOCOL_V1.md`.
 
-**Next milestone:** an Owner decision on a renewed, explicit and bounded Stage 1 assignment.
+**Next milestone:** an Owner decision on the next bounded assignment. Stage 2 (content resolution and base providers) is not authorized.
 
 **Other open items:**
 - **Possible separate task — Blueprint Stage 4A** (mechanical, Model-parity extraction of shared build mechanics). It is not authorized.
-- **Not begun:** Scene Package production implementation.
+- **Not begun:** Scene Package stages after Stage 1.
 - **Unchanged:** the existing, released Model Package functionality, which remains the protected baseline.
 - **Still required later:**
   - reserving and freezing the eight-session prospective cohort before qualification;
