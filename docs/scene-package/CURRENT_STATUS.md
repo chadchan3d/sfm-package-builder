@@ -8,10 +8,11 @@ Status: Public sanitized project checkpoint.
 
 | Category | State |
 |---|---|
-| **Approved authority** | Revision 2, Freeze Errata, Modern Prior-Art decision, and the **G9 process-isolated DMX worker decision**, with its implementing E6 hosting specification (amended 2026-12-29) |
+| **Approved authority** | Revision 2, Freeze Errata, Modern Prior-Art decision, the **G9 process-isolated DMX worker decision** with its implementing E6 hosting specification (amended 2026-12-29), and the **E5-A r2 stock-provider amendment** (adopted 2026-12-30) |
 | **Completed evidence** | Steps A–D (one scene); Step 5A reconciliation; Step 5B 13-session parser qualification (overall PARTIAL); large-DMX qualification L1–L3 PASS |
 | **Adopted first-slice profile** | `SUPPORTED_PROFILE.md`, subordinate to the authority above |
 | **Stage 1** | **Accepted by the Owner 2026-12-30.** Scene assembly, isolated worker, protocol and hosting, qualified with synthetic data only. |
+| **Stage 2** | **HOLD, not authorized.** Open: E5 prerequisites E5-P01 to E5-P08, and the E4 runtime test (prepared, not run). |
 | **Unimplemented** | Production DMX decoding, content resolution, dependency closure, Scene packaging and any Scene user interface. |
 
 ## Canonical authority
@@ -23,6 +24,7 @@ The governing design authority is identified by `docs/governance/AUTHORITY_POINT
 - `decisions/MODERN_PRIOR_ART_ARCHITECTURE_DECISION.md` (later bounded decision; governs evidence order and scope only)
 - `decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` (later bounded decision, adopted 2026-10-18). It covers DMX worker hosting only, and expressly supersedes the Revision 2 clauses listed in its §2 for the worker only.
   - Implementing specification: `E6_DMX_WORKER_HOSTING_CONTRACT.md`.
+- `decisions/E5_A_R2_DISTRIBUTION_AWARE_STOCK_PROVIDER_AMENDMENT.md` (later bounded decision, adopted 2026-12-30). It replaces the VPK-only stock baseline, because the examined SFM distribution ships its content as loose files.
 
 The adopted first-slice profile is `SUPPORTED_PROFILE.md`. It is subordinate to all of these documents.
 
@@ -160,6 +162,8 @@ Step 5A reconciled the open Step A–D issues using existing evidence only, with
 | E2 corpus profile | Only one real session has been examined. | Blocking; the next evidence task (proposed Step 5B). |
 | E6 parser adoption | KeyValues2 1.0.0 is qualified on one file only. | Blocking: folded into Step 5B. |
 
+**Update, 2026-12-30:** the E5 row above is the Step 5A disposition. E5 is now defined by the adopted E5-A r2 amendment. Its prerequisites are still outstanding.
+
 These dispositions bound the first slice. They do not waive any governing E1, E4 or E5 requirement. At the time, E2/E6 were the next evidence task; they have since been carried out (Step 5B, below). E1 viability, narrow E4 qualification and the applicable E5 stage requirements remain outstanding.
 
 No contradiction of a governing invariant was found. No design review is required.
@@ -265,7 +269,7 @@ Session files and their contents are not published. Sessions are identified by c
 - **Limits:** synthetic data, one machine. Details are in the Ledger.
 - **Protocol:** `STAGE1_WORKER_PROTOCOL_V1.md`.
 
-**Next milestone:** an Owner decision on the next bounded assignment. Stage 2 (content resolution and base providers) is not authorized.
+**Next milestone:** closing the E5-A r2 prerequisites (E5-P01 to E5-P08) and the separate E4 runtime qualification, each under its own Owner authorization. Stage 2 (content resolution and distribution providers) is not authorized.
 
 **Other open items:**
 - **Possible separate task — Blueprint Stage 4A** (mechanical, Model-parity extraction of shared build mechanics). It is not authorized.
@@ -274,7 +278,7 @@ Session files and their contents are not published. Sessions are identified by c
 - **Still required later:**
   - reserving and freezing the eight-session prospective cohort before qualification;
   - E1 viability and narrow E4 qualification for supported scope;
-  - applicable E5 stage requirements;
+  - E5 prerequisites E5-P01 to E5-P08 and later E5 stage requirements;
   - editability (R1 HOLD) before public release;
   - map closure at Stage 6;
   - notices, generator exclusion and the security audit at their stages.

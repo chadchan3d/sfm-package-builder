@@ -1,6 +1,6 @@
 # SFM Package Builder — Implementation Ledger
 
-Last updated: `2026-12-30` (public sanitized checkpoint: Stage 1 Scene worker infrastructure accepted by the Owner)
+Last updated: `2026-12-30` (public sanitized checkpoint: E5-A r2 stock-provider amendment adopted by the Owner)
 
 Maintainer: Claude Code
 
@@ -8,8 +8,9 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
 
 ## Repository / working state
 - Repository: `chadchan3d/sfm-package-builder`, branch `main`.
-- Parent of this checkpoint: `73b2d97565df342cc24d3dca2c128cd5b8ee3ca6` ("Adopt Operating Baseline Revision 3 and E6 failure amendment").
-- **Accepted Stage 1 content:** tree `1a40715b7f91dd91e37da42c86c59c77c5d88e0e`, 59 changed files against the parent. This checkpoint is that tree with two documents refreshed: this Ledger and `docs/scene-package/CURRENT_STATUS.md`. Every other file is byte-identical to the accepted tree. The exact checkpoint identity is bound privately under `EV-PUB-CHK-009`.
+- Parent of this checkpoint: `bd657f53b64c6dc2f339621d626e08bee8e3ef6a` ("Add Stage 1 Scene worker infrastructure").
+- This checkpoint is documentation only. It adds `docs/scene-package/decisions/E5_A_R2_DISTRIBUTION_AWARE_STOCK_PROVIDER_AMENDMENT.md` and changes `docs/governance/AUTHORITY_POINTER.md`, `docs/scene-package/CURRENT_STATUS.md` and this Ledger. Its exact identity is bound privately under `EV-PUB-CHK-012`.
+- **Accepted Stage 1 content:** tree `1a40715b7f91dd91e37da42c86c59c77c5d88e0e`, published as `bd657f53…` with two refreshed documents (`EV-PUB-CHK-009` to `-011`).
 - The canonical working checkout was reconciled with GitHub `main` on 2026-10-18 (`EV-SP-CANON-RECON-001`). It was clean at the parent commit before Stage 1 began.
 
 ## Governing authority
@@ -21,9 +22,10 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
   - `docs/scene-package/decisions/MODERN_PRIOR_ART_ARCHITECTURE_DECISION.md` blob `d0e6704e25a64d219dc7363be38ffbc180a7ff8c` (unchanged)
   - `docs/scene-package/decisions/G9_PROCESS_ISOLATED_DMX_WORKER_DECISION.md` blob `a62d6948fd7a64742a215d602cfdbd408866553f` (unchanged; adopted 2026-10-18)
   - `docs/scene-package/E6_DMX_WORKER_HOSTING_CONTRACT.md` blob `8c340b7af8339f256d85931184817f619fa89273`, SHA-256 `B13AC565FD167AB61BEFE5E3FB6E2F4F810ECA64B633FCD4A3B5CA521F99ADA2` (amended 2026-12-29; subordinate to G9; blob at original adoption `793a1f1beffb073c0f5b16b8f92909d74def099f`)
+  - `docs/scene-package/decisions/E5_A_R2_DISTRIBUTION_AWARE_STOCK_PROVIDER_AMENDMENT.md` blob `d5b85619382be12995f549b706f31769ea47584c`, SHA-256 `60B793D09AE9F4C072F6414B43B3808E148D233B9D7D377DD60714D9B9A15B93` (**new; adopted by the Owner 2026-12-30**)
   - `docs/scene-package/SUPPORTED_PROFILE.md` blob `1e49bb59ec97f21a0f50b595110e558e9dace9cd`, SHA-256 `4986EE6CB86FEC93CF9F793BE9A080529293214AB5CFC67869FB8984C8F5A9A6` (subordinate implementation profile; source `EV-SP-FSP-003`, SHA-256 `D5E4AF5A2E603E99A27F5FA1F7D748C6E749F29E350CD63DB91D31A39EAE382B`)
 - Precedence:
-  - Later bounded decisions govern only the clauses they expressly supersede. The Modern Prior-Art decision covers evidence order and scope; G9 covers DMX worker hosting only. Then Freeze Errata, then Revision 2.
+  - Later bounded decisions govern only the clauses they expressly supersede. The Modern Prior-Art decision covers evidence order and scope; G9 covers DMX worker hosting only; E5-A r2 covers stock-provider identity and the clauses it names. Then Freeze Errata, then Revision 2.
   - The E6 hosting specification is subordinate to G9. The supported profile is subordinate to all of these.
 - Operating contracts: **Revision 3**, adopted by the Owner; published and operative since `73b2d975…`, and unchanged by this checkpoint. Manifest SHA-256 `28628699E1235B242173074DF83C1EA02383375BC41681B67258E3160CE13369`, blob `7b6d8418196031c55bb7008c8dd5e56b3215c3d0`. The previous revision was Revision 2 (manifest SHA-256 `65C7B029A181653268A1DF8C9EC1346D9FF1A41450099523C1C072F704A676AD`).
 - **Amended contract identities:**
@@ -31,13 +33,21 @@ This is the public, sanitized Ledger revision. A fuller private Ledger and all r
   - `docs/governance/AUTHORITY_AND_ROLES.md`: SHA-256 `0345366EB2519C47FE835191D6155855E409E71BA056DB8616253D620C660A85`, blob `8132c58cf92348f6c3c611ff44278effc0b6ea4e`.
   - `docs/governance/AUTHORITY_POINTER.md`: SHA-256 `29DF68ECBF665B39A740F4F488739DC39D578128C845303642787F7198428667`, blob `f304839736e3163efe5489045b212af6c6f4f5b3`. The G9-era identity was SHA-256 `285970A695E0F1036641ED4B8546A80BFDB7F705BE631751AA8D1C9374479281`, blob `713968418baa4d4b723f2febfe58e4a1569457ac`; the identity pinned by the Revision 2 manifest was `C199E6E62D503F4F6841879381F3A99459EB925AAA4150F7EE8407993BBC80C7`.
   - The other seven contracts are carried forward unchanged.
+- **Pointer amended for E5-A r2.** `docs/governance/AUTHORITY_POINTER.md` is now SHA-256 `B90C36B82E3283AF6252208C157D9346559FA75422FC6A4219A1E00481FCAF40`, blob `406f186a1a52a073eacc5c3ffc3070e93afff1eb`. The Revision 3 manifest is unchanged and still pins the previous SHA-256 `29DF68EC…8667`; this entry is the explicit amended-identity record its rule allows.
 - **Adoption record** (`EV-GOV-REV3-001`):
   - Revision 3: Astra authored; NEON reviewed independently (READY WITH EXACT CORRECTIONS); corrections accepted; Owner adopted.
   - Revision 2's independent Claude Opus review of this governance change was **not** performed. The Owner granted a one-time exception, limited to Revision 3 and its checkpoint. It is used up. Its scope is recorded in the Authority Pointer.
   - E6 controlled-failure amendment: Designer proposal, Astra review, independent Claude Opus review (READY) and Owner approval. No exception was needed.
-- Approved design changes not yet incorporated: none. The Step 5A Designer dispositions remain scoped dispositions (below).
+- Approved design changes not yet incorporated: none. E5-A r2 is incorporated by this checkpoint. The Step 5A Designer dispositions remain scoped dispositions (below).
 
 ## Current milestone
+- **Assignment:** Stage 2 prerequisites: E4/E5 evidence and the stock-baseline design correction.
+- **Status: `HOLD`.** Stage 2 is not authorized and has no production code.
+  - **Design contradiction, resolved by amendment.** The examined SFM distribution (app 1840, build 489744) contains no VPK archives, on disk or in its eight depot manifests. The Blueprint's VPK-only stock baseline could therefore never match (`EV-SP-S2-PREREQ-001`). Astra authored E5-A r2, NEON confirmed its findings resolved, and the Owner adopted it on 2026-12-30 (`EV-SP-E5-ARCH-ADJ-002`).
+  - **E5:** prerequisites E5-P01 to E5-P08 are outstanding. A bounded assignment is prepared, not authorized. Existing size and SHA-1 comparisons are supporting evidence only.
+  - **E4:** a runtime test is prepared and self-tested, `NOT RUN` (`EV-SP-S2-E4-KIT-001`). It is a separate requirement.
+
+### Stage 1 (completed milestone)
 - **Assignment:** Stage 1, Scene assembly, worker infrastructure and synthetic qualification (`EV-SP-S1-ASSIGN-001`; corrective milestone `EV-SP-S1-CORR-ASSIGN-002`).
 - **Completion criterion:** implemented, qualified with synthetic data, independently reviewed, observed by the Owner, and formally accepted.
 - **Status: `PASS`. Accepted by the Owner 2026-12-30 (UTC)** (`EV-SP-S1-ACCEPT-001`), for tree `1a40715b7f91dd91e37da42c86c59c77c5d88e0e`.
@@ -235,7 +245,7 @@ All runtime findings below concern one genuine saved session (binary-5 / sfm_ses
   | HC-T9 Owner observation | 256 passed; no unexpected window, console, dialog or taskbar entry seen (`EV-SP-S1-HCT9-002`) |
 
   - Scene results are from the accepted tree. Model suites ran at tree `7b9fa223…` and publishing at `5f5e6077…`. Later edits touched only the licence notice and Scene test sources.
-  - Nothing was rebuilt or rerun for this checkpoint.
+  - Nothing was rebuilt or rerun for the Stage 1 checkpoint or for this one.
 - Earlier Model Package qualification: 544 passed / 0 failed / 2 fixture-gated skips (`EV-M1-TEST-002`).
 - Toolchain recorded at M2: Git 2.41.0 (`core.autocrlf=true`); Python 3.10.6 for manifest and scan tooling.
 - **Scene Package evidence:**
@@ -273,12 +283,13 @@ All runtime findings below concern one genuine saved session (binary-5 / sfm_ses
 
 ## Sanitation / publication
 - Private-only material: none in this checkpoint. It contains no private review texts, session names, scene files, private paths, receipts or binaries. Private material is referenced by opaque evidence ID only.
-- Third-party material: the KeyValues2 MIT notice, verbatim. The Owner approved keeping the upstream author's public address in that notice (`EV-SP-S1-O2-001`). The library itself is not in the repository.
-- Checkpoint identity and gate results: bound privately under `EV-PUB-CHK-009`.
+- Third-party material: none added by this checkpoint. Already published: the KeyValues2 MIT notice, verbatim. The Owner approved keeping the upstream author's public address in that notice (`EV-SP-S1-O2-001`). The library itself is not in the repository.
+- Checkpoint identity and gate results: bound privately under `EV-PUB-CHK-012`.
 - Commit/push authorized: none at preparation. Each needs explicit Owner approval of its exact identity, recorded privately.
 
 ## Next bounded action
 1. **Owner decision** on committing this exact checkpoint, then a separate decision on pushing it. If this revision is read from published `main`, this step is complete.
-2. **Owner decision on the next bounded assignment.** Stage 2 (content resolution and base providers) is not authorized.
+2. **Owner decision** on the prepared E5 qualification assignment (E5-P01 to E5-P08), starting with independent acquisition of clean reference content.
+3. The separate E4 runtime test. Stage 2 (content resolution and distribution providers) is not authorized.
 
 Blueprint Stage 4A remains a possible separate task, not authorized.

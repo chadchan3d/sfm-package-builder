@@ -10,6 +10,8 @@ G9 amendment parent commit: `b3cd5d99aba7eb788746b7df8288d639c3f9dfb9`
 
 Revision 3 parent baseline commit: `866007725940c75b981670495612bb0eb619a68f`
 
+E5-A r2 amendment parent commit: `bd657f53b64c6dc2f339621d626e08bee8e3ef6a`
+
 ## Governing design authority
 
 1. `docs/scene-package/SCENE_PACKAGE_INTEGRATION_BLUEPRINT_REVISION_2.md`
@@ -30,6 +32,12 @@ Revision 3 parent baseline commit: `866007725940c75b981670495612bb0eb619a68f`
    - Git blob at adoption: `a62d6948fd7a64742a215d602cfdbd408866553f`.
    - **Implementing specification:** `docs/scene-package/E6_DMX_WORKER_HOSTING_CONTRACT.md` (Git blob at adoption: `793a1f1beffb073c0f5b16b8f92909d74def099f`). It is subordinate to the G9 decision and supersedes no Blueprint or Errata provision itself.
      - Amended 2026-12-29 (controlled failure): Git blob `8c340b7af8339f256d85931184817f619fa89273`, SHA-256 `B13AC565FD167AB61BEFE5E3FB6E2F4F810ECA64B633FCD4A3B5CA521F99ADA2`.
+5. `docs/scene-package/decisions/E5_A_R2_DISTRIBUTION_AWARE_STOCK_PROVIDER_AMENDMENT.md`
+   - later bounded architecture-authority decision: how stock SFM content is identified, verified and grouped;
+   - it expressly replaces Blueprint §4.5, the Blueprint §9 and Errata §5 entries for E5, the Blueprint §10 Stage 2 entry and the §11 Q18 row, and the Errata §4.3 decision-group identity bullet;
+   - it expressly supplements or clarifies Blueprint §§4.4, 5.4, 5.5, 6.2, 8.1 and 8.5 (VPK access), §12 and F16 (catalogue exclusion), Errata C7, and Supported Profile §§4 and 6.4. The profile's thresholds are unchanged;
+   - Git blob at adoption: `d5b85619382be12995f549b706f31769ea47584c`;
+   - it does not authorize Stage 2 implementation.
 
 ## Subordinate implementation profile
 
@@ -44,7 +52,7 @@ Revision 3 parent baseline commit: `866007725940c75b981670495612bb0eb619a68f`
 
 Explicit later bounded architecture decisions govern only clauses they expressly supersede; Freeze Errata governs its stated corrections; Revision 2 governs all unaffected design.
 
-The Modern Prior-Art decision and the G9 decision govern different clauses (evidence order and scope; DMX worker hosting). Neither modifies the other. The E6 hosting specification governs implementation of the G9 worker within the G9 decision; where they differ, the G9 decision governs.
+The Modern Prior-Art decision, the G9 decision and the E5-A r2 amendment govern different clauses (evidence order and scope; DMX worker hosting; stock-provider identity). None modifies another. The E6 hosting specification governs implementation of the G9 worker within the G9 decision; where they differ, the G9 decision governs.
 
 `docs/scene-package/CURRENT_STATUS.md` is a sanitized public checkpoint, not a substitute for the live implementation Ledger.
 
@@ -72,3 +80,7 @@ This pointer is a defining operating contract. A change to accepted authority id
     - It applies only to Operating Baseline Revision 3 and its single coordinated transition checkpoint, including the profile-location correction and the incorporation of the E6 identity into this pointer.
     - It establishes no continuing waiver authority. It removes no design, safety, evidence, sanitation or publication protection.
   - The previous identity of this file is SHA-256 `285970A695E0F1036641ED4B8546A80BFDB7F705BE631751AA8D1C9374479281`. The Revision 3 manifest pins the current one.
+- **2026-12-30 — E5-A r2 adoption.** Item 5, its parent commit and its mention in the precedence section were added. Private record: `EV-SP-E5-ARCH-ADJ-002`.
+  - Change control: Astra authorship; independent NEON review (M1–M6 resolved, READY FOR OWNER ADOPTION), covering the Designer Coordinator's refinements; explicit Owner adoption. No exception was needed.
+  - Items 1–4 are unchanged. The frozen Blueprint, the Freeze Errata and the supported profile are not edited.
+  - `docs/governance/OPERATING_BASELINE_MANIFEST.md` pins this pointer's previous SHA-256 (`29DF68EC…8667`) and is unchanged. Under the manifest's own rule, the amended identity of this file is recorded explicitly in `docs/governance/IMPLEMENTATION_LEDGER.md`.
